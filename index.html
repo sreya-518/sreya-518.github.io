@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sreya Karuturi — portfolio. Multi-agent AI systems, RAG and machine learning in production: AdvisorGPT, a multimodal RAG assistant and a live customer-support agent.">
+<meta name="author" content="Sreya Chowdary Karuturi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sreya Karuturi — Agentic AI &amp; Machine Learning Systems">
+<meta property="og:description" content="Sreya Karuturi — portfolio. Multi-agent AI systems, RAG and machine learning in production: AdvisorGPT, a multimodal RAG assistant and a live customer-support agent.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D13'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%235AA2FF' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+<title>Sreya Karuturi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  /* Deliberately single-theme: one dark instrument-panel identity every
+     viewer sees, regardless of their OS light/dark setting. */
+  :root {
+    --bg: #0A0D13;
+    --bg-2: #0D1119;
+    --surface: #141A26;
+    --surface-2: #1B2231;
+    --well: rgba(0, 0, 0, 0.3);
+    --ink: #E9EDF4;
+    --ink-soft: #99A4B5;
+    --accent: #5AA2FF;
+    --accent-ink: #9EC6FF;
+    --accent-2: #4ED5B2;
+    --line: rgba(233, 237, 244, 0.11);
+    --line-strong: rgba(233, 237, 244, 0.22);
+    --dot: rgba(233, 237, 244, 0.06);
+    --panel-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'IBM Plex Sans', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(880px 520px at 76% -4%, rgba(90, 162, 255, 0.17), transparent 62%),
+      radial-gradient(720px 460px at 4% 2%, rgba(78, 213, 178, 0.08), transparent 60%),
+      radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: auto, auto, 24px 24px;
+    background-repeat: no-repeat, no-repeat, repeat;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; color: var(--ink); }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 1.75rem; }
+  .wrap-wide { max-width: 1080px; margin: 0 auto; padding: 0 1.75rem; }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(10, 13, 19, 0.76);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border-bottom: 1px solid var(--line);
+  }
+  .mark { background: rgba(255, 255, 255, 0.04); }
+  .nav-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 1.75rem;
+    max-width: 1080px; margin: 0 auto;
+  }
+  .mark {
+    font-family: var(--font-mono); font-weight: 600; font-size: 0.95rem;
+    letter-spacing: 0.04em; color: var(--ink);
+    border: 1px solid var(--line-strong); border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .nav-links a {
+    font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink-soft); text-decoration: none;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links { display: none; }
+  @media (min-width: 700px) { .nav-links { display: flex; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 4.5rem 0 3.8rem; position: relative; }
+  .hero-inner { padding-top: 0; }
+  h1.name { font-size: clamp(2.6rem, 6vw, 4.1rem); line-height: 1.02; margin-top: 0.9rem; }
+  h1.name em { font-style: normal; color: var(--accent); }
+  .tagline {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 40rem;
+    margin-top: 1.1rem;
+  }
+  .meta-row {
+    font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-soft);
+    margin-top: 1.6rem; display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+  .contact-row a {
+    font-family: var(--font-mono); font-size: 0.82rem; text-decoration: none;
+    border: 1px solid var(--line-strong); border-radius: 4px;
+    padding: 0.42rem 0.8rem; color: var(--ink);
+  }
+  .contact-row a { background: rgba(255, 255, 255, 0.03); }
+  .contact-row a:hover { border-color: var(--accent); color: var(--accent); background: rgba(90, 162, 255, 0.1); }
+  .contact-row a.primary {
+    background: var(--accent); color: #05101F; border-color: var(--accent); font-weight: 600;
+    box-shadow: 0 12px 28px -14px rgba(90, 162, 255, 0.9);
+  }
+  .contact-row a.primary:hover { background: #7EB7FF; border-color: #7EB7FF; color: #05101F; }
+
+  /* ---------- Availability ---------- */
+  .status {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.03em;
+    color: var(--ink); background: rgba(78, 213, 178, 0.1);
+    border: 1px solid rgba(78, 213, 178, 0.38); border-radius: 99px;
+    padding: 0.32rem 0.8rem; margin-bottom: 1.2rem;
+  }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); flex: none; }
+  @keyframes livePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(78, 213, 178, 0.55); }
+    60%, 100% { box-shadow: 0 0 0 6px rgba(78, 213, 178, 0); }
+  }
+
+  /* ---------- External links on titles ---------- */
+  .pub-head h3 a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .pub-head h3 a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .pub-link {
+    display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.9rem;
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--accent-2); text-decoration: none;
+  }
+  .pub-link:hover { color: var(--accent); }
+
+  /* ---------- Impact strip ---------- */
+  .impact {
+    padding: 2.2rem 0; background: var(--well);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+  .impact-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1.2rem; }
+  @media (min-width: 720px) { .impact-row { grid-template-columns: repeat(4, 1fr); } }
+  .impact-item b {
+    display: block; font-family: var(--font-mono); font-weight: 600;
+    font-size: clamp(1.15rem, 2.4vw, 1.55rem); color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 28px rgba(90, 162, 255, 0.5);
+  }
+  .impact-item span {
+    display: block; margin-top: 0.35rem; font-family: var(--font-mono); font-size: 0.7rem;
+    color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  .case-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+  .case-tags .chip { font-size: 0.72rem; padding: 0.24rem 0.55rem; color: var(--ink-soft); border-color: var(--line); }
+
+  /* ---------- Section scaffolding ---------- */
+  section { padding: 3.4rem 0; border-top: 1px solid var(--line); }
+  section.no-border { border-top: none; }
+  .section-head { margin-bottom: 1.8rem; }
+  .section-head h2 { font-size: clamp(1.7rem, 3vw, 1.95rem); letter-spacing: -0.01em; }
+  .lede { color: var(--ink-soft); max-width: 42rem; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+  @media (min-width: 720px) { .about-grid { grid-template-columns: 1.5fr 1fr; } }
+  .about-text p { margin: 0 0 1rem; max-width: 38rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .fact-list { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 0.82rem; }
+  .fact-list li { padding: 0.55rem 0; border-top: 1px solid var(--line); display: flex; gap: 0.6rem; }
+  .fact-list li:first-child { border-top: none; }
+  .fact-list .k { color: var(--ink-soft); min-width: 6.5rem; }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline { position: relative; }
+  .tl-item {
+    display: grid; grid-template-columns: 100%; gap: 0.4rem 1.5rem;
+    padding: 1.6rem 0; border-top: 1px solid var(--line);
+  }
+  .tl-item:first-child { border-top: none; padding-top: 0; }
+  @media (min-width: 640px) { .tl-item { grid-template-columns: 9rem 1fr; } }
+  .tl-date { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-soft); padding-top: 0.2rem; }
+  .tl-role { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+  .now-tag {
+    font-family: var(--font-mono); font-size: 0.6rem; font-weight: 600;
+    letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-ink);
+    border: 1px solid rgba(90, 162, 255, 0.42); background: rgba(90, 162, 255, 0.14);
+    border-radius: 99px; padding: 0.14rem 0.5rem; margin-left: 0.6rem;
+    white-space: nowrap; position: relative; top: -0.16em;
+  }
+  .tl-org { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-2); margin-top: 0.15rem; }
+  .tl-item ul { margin: 0.7rem 0 0; padding-left: 1.1rem; }
+  .tl-item li { margin-bottom: 0.4rem; color: var(--ink-soft); }
+  .tl-item li::marker { color: var(--accent); }
+
+  /* ---------- Case studies ---------- */
+  .case {
+    position: relative;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--panel-sheen), var(--surface);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 24px 50px -30px rgba(0, 0, 0, 0.95);
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  .case::before {
+    content: ''; position: absolute; top: -1px; left: 28px; right: 28px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(90, 162, 255, 0.85), transparent);
+  }
+  .case:last-child { margin-bottom: 0; }
+  .case-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .case-title { font-size: 1.5rem; }
+  .case-sub { color: var(--ink-soft); margin-top: 0.35rem; max-width: 34rem; }
+  .spec-row {
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0.8rem 1.6rem;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    margin: 1.4rem 0 1.6rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 560px) { .spec-row { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  .spec-row .k { color: var(--ink-soft); display: block; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.68rem; margin-bottom: 0.25rem; }
+  .case h4 { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-ink); margin: 1.5rem 0 0.6rem; }
+  .case h4:first-of-type { margin-top: 0; }
+  .case p { margin: 0 0 0.9rem; color: var(--ink-soft); max-width: 42rem; }
+  .case p:last-child { margin-bottom: 0; }
+  .outcome {
+    margin-top: 1.5rem; padding: 1rem 1.2rem; border-left: 3px solid var(--accent);
+    background: var(--well); border-radius: 0 8px 8px 0;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+  .outcome .eyebrow { display: block; margin-bottom: 0.3rem; }
+  .outcome p { color: var(--ink); margin: 0; }
+  .metric-flow {
+    font-family: var(--font-mono); font-weight: 600; font-size: 1.1rem; color: var(--ink);
+  }
+  .metric-flow .arrow { color: var(--accent); margin: 0 0.5rem; }
+
+  /* Skim strip — problem, approach, result at a glance */
+  .par {
+    display: grid; grid-template-columns: 1fr; gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 700px) { .par { grid-template-columns: repeat(3, 1fr); gap: 1.8rem; } }
+  .par .k {
+    display: block; font-family: var(--font-mono); font-size: 0.64rem;
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.45rem;
+  }
+  .par .p .k { color: var(--ink-soft); }
+  .par .a .k { color: var(--accent-ink); }
+  .par .r .k { color: var(--accent-2); }
+  .case .par p { margin: 0; color: var(--ink); font-size: 0.95rem; max-width: none; }
+
+  .case-metric { font-family: var(--font-mono); white-space: nowrap; }
+  @media (min-width: 680px) { .case-metric { text-align: right; } }
+  .case-metric b {
+    display: block; font-weight: 600; color: var(--accent);
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 26px rgba(90, 162, 255, 0.5);
+  }
+  .case-metric span {
+    display: block; margin-top: 0.3rem; font-size: 0.64rem; color: var(--ink-soft);
+    text-transform: uppercase; letter-spacing: 0.07em;
+  }
+
+  /* Depth stays available, just not in the way */
+  details.more { margin-top: 1.6rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  details.more > summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent-ink);
+    -webkit-user-select: none; user-select: none;
+  }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after { content: '+'; font-size: 1rem; line-height: 1; }
+  details.more[open] > summary::after { content: '–'; }
+  details.more > summary:hover { color: var(--accent); }
+  details.more[open] > summary { margin-bottom: 1rem; }
+
+  .case[id] { scroll-margin-top: 5rem; }
+  .tl-projects { list-style: none; margin: 0.85rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
+  .tl-projects li { position: relative; padding-left: 1rem; font-size: 0.93rem; color: var(--ink-soft); }
+  .tl-projects li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.85; }
+  .tl-projects a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .tl-projects a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  figure.diagram { margin: 1.6rem 0; }
+  .diagram-frame {
+    border: 1px solid var(--line); border-radius: 12px; background: var(--well);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.5);
+    padding: 1rem; overflow-x: auto;
+  }
+  .diagram-frame svg { display: block; min-width: 640px; width: 100%; height: auto; color: var(--ink-soft); }
+  figcaption { font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-soft); margin-top: 0.7rem; max-width: 42rem; }
+
+  /* ---------- Research ---------- */
+  .pub-feature {
+    border: 1px solid var(--line); border-radius: 16px;
+    background: var(--panel-sheen), var(--surface);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 20px 44px -30px rgba(0, 0, 0, 0.95);
+    padding: 1.8rem 2rem; margin-bottom: 1.6rem;
+  }
+  .pub-feature .venue { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent-2); }
+  .pub-feature h3 { font-size: 1.3rem; margin-top: 0.4rem; }
+  .pub-feature p { color: var(--ink-soft); max-width: 42rem; margin: 0.8rem 0 0; }
+  .pub-stats { display: flex; gap: 1.6rem; margin-top: 1.1rem; flex-wrap: wrap; }
+  .pub-stat { font-family: var(--font-mono); }
+  .pub-stat b { display: block; font-size: 1.25rem; color: var(--accent); text-shadow: 0 0 24px rgba(90, 162, 255, 0.45); }
+  .pub-stat span { font-size: 0.72rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+
+
+  /* ---------- Projects grid ---------- */
+  .proj-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
+  /* two-up until there's room for three, so the odd card never orphans */
+  @media (min-width: 640px) {
+    .proj-grid { grid-template-columns: 1fr 1fr; }
+    .proj-grid .proj-card:last-child { grid-column: 1 / -1; }
+  }
+  @media (min-width: 860px) {
+    .proj-grid { grid-template-columns: repeat(3, 1fr); }
+    .proj-grid .proj-card:last-child { grid-column: auto; }
+  }
+  .proj-card {
+    border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem;
+    background: var(--panel-sheen), var(--surface);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 20px 44px -30px rgba(0, 0, 0, 0.95);
+  }
+  .proj-card .venue { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-2); }
+  .proj-card h3 { font-size: 1.15rem; margin-top: 0.5rem; }
+  .proj-card p { color: var(--ink-soft); margin: 0.7rem 0 0; font-size: 0.94rem; }
+
+  /* ---------- Skills ---------- */
+  .skill-group { margin-bottom: 1.3rem; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group .k {
+    font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--ink-soft); display: block; margin-bottom: 0.6rem;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font-family: var(--font-mono); font-size: 0.8rem; padding: 0.32rem 0.65rem;
+    border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink);
+    background: rgba(255, 255, 255, 0.035);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent-ink); background: rgba(90, 162, 255, 0.12); }
+  .skill-group .k { display: flex; align-items: center; gap: 0.45rem; }
+  .skill-group .k svg { width: 15px; height: 15px; flex: none; color: var(--accent); }
+
+  /* ---------- Awards ---------- */
+  .award-list { list-style: none; margin: 0; padding: 0; }
+  .award-list li {
+    display: grid; grid-template-columns: 4rem 1fr; gap: 1rem;
+    padding: 1rem 0; border-top: 1px solid var(--line);
+  }
+  .award-list li:first-child { border-top: none; }
+  .award-list .yr { font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent); }
+  .award-list .t { font-weight: 600; }
+  .award-list .d { color: var(--ink-soft); font-size: 0.92rem; margin-top: 0.2rem; }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 3rem 0 4rem; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: flex-end; }
+  footer h3 { font-size: 1.6rem; max-width: 20rem; }
+  .footer-links { display: flex; flex-direction: column; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.85rem; }
+  .fine-print { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+  /* ---------- Hover lift ---------- */
+  .case, .proj-card, .pub-feature {
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .case:hover, .proj-card:hover, .pub-feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(90, 162, 255, 0.4);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 30px 60px -28px rgba(0, 0, 0, 1),
+      0 0 34px -10px rgba(90, 162, 255, 0.28);
+  }
+  .contact-row a, .tl-item a { transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease; display: inline-block; }
+  .contact-row a:hover { transform: translateY(-2px); }
+
+  /* ---------- Gradient name ---------- */
+  h1.name em {
+    background: linear-gradient(100deg, var(--accent) 20%, var(--accent-2) 80%);
+    -webkit-background-clip: text; background-clip: text; color: var(--accent);
+  }
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    h1.name em { color: transparent; }
+  }
+
+  /* ---------- Scroll progress ---------- */
+  .scroll-progress {
+    position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0); transform-origin: left;
+  }
+
+  /* ---------- Side section dots ---------- */
+  .side-dots {
+    display: none; position: fixed; right: 1.5rem; top: 50%; transform: translateY(-50%);
+    z-index: 15; flex-direction: column; gap: 0.9rem;
+  }
+  @media (min-width: 1040px) { .side-dots { display: flex; } }
+  .side-dots a {
+    position: relative; width: 9px; height: 9px; border-radius: 50%;
+    border: 1.5px solid var(--line-strong); background: transparent;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .side-dots a:hover, .side-dots a.active { border-color: var(--accent); transform: scale(1.35); }
+  .side-dots a.active { background: var(--accent); box-shadow: 0 0 12px rgba(90, 162, 255, 0.7); }
+  /* enlarged hit area without changing the visual dot size */
+  .side-dots a::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
+  .side-dots a::after {
+    content: attr(data-label); position: absolute; right: 140%; top: 50%; transform: translateY(-50%);
+    font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-soft); background: var(--surface);
+    border: 1px solid var(--line); padding: 0.18rem 0.5rem; border-radius: 4px; white-space: nowrap;
+    opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
+  }
+  .side-dots a:hover::after { opacity: 1; }
+
+  /* ---------- Animated name ---------- */
+  .name-word { display: inline-block; white-space: nowrap; }
+  h1.name .ln { display: inline-block; }
+  /* once JS has split the name into letters it drives its own entrance,
+     so drop the block-level rise that would otherwise double up */
+  h1.name.letters-ready { animation: none; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal { transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.pre-reveal { opacity: 0; transform: translateY(16px); }
+
+  /* ---------- Diagram flow ---------- */
+  .flow-line { stroke-dasharray: 5 5; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-inner .eyebrow { animation: riseIn 0.7s ease both; }
+    .hero-inner .name { animation: riseIn 0.7s ease 0.08s both; }
+    .hero-inner .tagline { animation: riseIn 0.7s ease 0.16s both; }
+    .hero-inner .chips { animation: riseIn 0.7s ease 0.24s both; }
+    .hero-inner .meta-row { animation: riseIn 0.7s ease 0.32s both; }
+    .hero-inner .contact-row { animation: riseIn 0.7s ease 0.4s both; }
+    .flow-line { animation: flow 1.1s linear infinite; }
+    h1.name em { background-size: 200% 100%; animation: shimmer 7s ease infinite alternate; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    h1.name.is-animating .ln {
+      animation: letterIn 0.6s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      animation-delay: var(--d, 0s);
+    }
+  }
+  @keyframes letterIn {
+    from { opacity: 0; transform: translateY(0.4em) scale(0.94); filter: blur(5px); }
+    65% { filter: blur(0); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+
+  @keyframes riseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+  /* ---------- Hero figure ---------- */
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+  .hero-figure { display: none; }
+  @media (min-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr 300px; gap: 2.5rem; }
+    .hero-figure { display: block; }
+  }
+  .hero-figure svg { display: block; width: 100%; height: auto; color: var(--ink-soft); }
+  .hero-route { stroke: currentColor; stroke-opacity: 0.4; stroke-width: 1.3; stroke-dasharray: 4 5; }
+  .hero-tool { stroke: var(--line-strong); stroke-width: 1.2; }
+  .hero-tool-label { fill: var(--ink-soft); }
+  .hero-pulse { opacity: 0; }
+
+  /* ---------- Timeline spine ---------- */
+  .tl-item { position: relative; }
+  @media (max-width: 639px) {
+    .tl-item + .tl-item { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  }
+  @media (min-width: 640px) {
+    .tl-item { border-top: none; padding: 0 0 2.3rem; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: ''; position: absolute; left: 9.55rem; top: 1rem; bottom: -0.3rem;
+      width: 1px; background: var(--line);
+    }
+    .tl-item:last-child::before { display: none; }
+    .tl-item::after {
+      content: ''; position: absolute; left: calc(9.55rem - 4px); top: 0.3rem;
+      width: 9px; height: 9px; border-radius: 50%;
+      border: 1.5px solid var(--line-strong); background: var(--bg);
+    }
+    .tl-item:first-child::after { border-color: var(--accent); background: var(--accent); }
+  }
+
+  /* ---------- Card motifs ---------- */
+  .proj-motif {
+    display: block; width: 100%; height: 56px; margin-bottom: 1rem;
+    color: var(--ink-soft); border-radius: 4px; overflow: hidden;
+  }
+  .pub-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.2rem; }
+  .pub-icon { width: 38px; height: 38px; flex: none; color: var(--accent); opacity: 0.9; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .impact-row .impact-item:nth-child(1) { animation: riseIn 0.7s ease 0.46s both; }
+    .impact-row .impact-item:nth-child(2) { animation: riseIn 0.7s ease 0.54s both; }
+    .impact-row .impact-item:nth-child(3) { animation: riseIn 0.7s ease 0.62s both; }
+    .impact-row .impact-item:nth-child(4) { animation: riseIn 0.7s ease 0.70s both; }
+    .hero-figure { animation: riseIn 0.9s ease 0.3s both; }
+    .hero-route { animation: hFlow 1.7s linear infinite; animation-delay: var(--rd, 0s); }
+    .hero-pulse { transform-box: fill-box; transform-origin: center; animation: hPulse 3.6s ease-out infinite; }
+    .hero-tool { animation: hTool 10s linear infinite; animation-delay: var(--td, 0s); }
+    .hero-tool-label { animation: hToolText 10s linear infinite; animation-delay: var(--td, 0s); }
+  }
+  @keyframes hFlow { to { stroke-dashoffset: -18; } }
+  @keyframes hPulse { 0% { opacity: 0.4; transform: scale(1); } 75%, 100% { opacity: 0; transform: scale(1.5); } }
+  @keyframes hTool { 0%, 9% { stroke: var(--accent); } 17%, 100% { stroke: var(--line-strong); } }
+  @keyframes hToolText { 0%, 9% { fill: var(--accent); } 17%, 100% { fill: var(--ink-soft); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-row">
+    <a href="#top" class="mark" style="text-decoration:none;">SK</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
+
+<nav class="side-dots" id="sideDots" aria-label="Section navigation">
+  <a href="#top" data-spy="home" data-label="Top" aria-label="Top" class="active"></a>
+  <a href="#about" data-label="About" aria-label="About"></a>
+  <a href="#experience" data-label="Experience" aria-label="Experience"></a>
+  <a href="#work" data-label="Projects" aria-label="Projects"></a>
+  <a href="#research" data-label="Research" aria-label="Research"></a>
+  <a href="#projects" data-label="Academic" aria-label="Academic projects"></a>
+  <a href="#skills" data-label="Skills" aria-label="Skills"></a>
+  <a href="#awards" data-label="Awards" aria-label="Awards"></a>
+  <a href="#contact" data-label="Contact" aria-label="Contact"></a>
+</nav>
+
+<main id="top">
+  <section class="hero no-border" id="home">
+    <div class="wrap hero-inner">
+      <div class="hero-grid">
+      <div class="hero-text">
+      <p class="eyebrow">Agentic AI &amp; Machine Learning Systems</p>
+      <h1 class="name">Sreya <em>Karuturi</em></h1>
+      <p class="tagline">I build multi-agent AI systems that turn scattered enterprise data — policies, orders, engineering drawings, support cases — into a single conversation.</p>
+      <div class="chips" style="margin-top: 1.3rem;">
+        <span class="chip">Multi-Agent Systems</span>
+        <span class="chip">RAG</span>
+        <span class="chip">LangChain · LangGraph</span>
+        <span class="chip">Enterprise AI</span>
+      </div>
+      <div class="meta-row">
+        <span>Currently — MS Data Science, Columbia (Dec 2027) · Deep Learning TA</span>
+        <span>Previously — Data Scientist II, Honeywell Technology Solutions</span>
+      </div>
+      <div class="contact-row">
+        <a class="primary" href="mailto:sk5884@columbia.edu">sk5884@columbia.edu</a>
+        <a href="https://linkedin.com/in/SreyaKaruturi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/sreya-518" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      </div>
+
+      <div class="hero-figure">
+        <svg viewBox="0 0 380 330" role="img" aria-label="Schematic: one question enters a supervisor router, which sends it to one of five specialized tools — policy, orders, documents, ERP and cases.">
+          <defs>
+            <marker id="hArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+            </marker>
+          </defs>
+
+          <rect x="2" y="145" width="96" height="40" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.5"></rect>
+          <text x="50" y="169" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="currentColor">QUESTION</text>
+          <line x1="98" y1="165" x2="146" y2="165" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.3" marker-end="url(#hArrow)"></line>
+
+          <circle class="hero-pulse" cx="190" cy="165" r="36" fill="none" stroke="var(--accent)" stroke-width="1.4"></circle>
+          <circle cx="190" cy="165" r="36" fill="none" stroke="var(--accent)" stroke-width="1.8"></circle>
+          <text x="190" y="162" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="600" fill="var(--accent)">SUPERVISOR</text>
+          <text x="190" y="176" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="currentColor" opacity="0.8">ROUTER</text>
+
+          <line class="hero-route" style="--rd: 0s" x1="207.5" y1="133.6" x2="268" y2="25" marker-end="url(#hArrow)"></line>
+          <line class="hero-route" style="--rd: -0.34s" x1="216.8" y1="140.9" x2="268" y2="95" marker-end="url(#hArrow)"></line>
+          <line class="hero-route" style="--rd: -0.68s" x1="226" y1="165" x2="268" y2="165" marker-end="url(#hArrow)"></line>
+          <line class="hero-route" style="--rd: -1.02s" x1="216.8" y1="189.1" x2="268" y2="235" marker-end="url(#hArrow)"></line>
+          <line class="hero-route" style="--rd: -1.36s" x1="207.5" y1="196.4" x2="268" y2="305" marker-end="url(#hArrow)"></line>
+
+          <g style="--td: 0s">
+            <rect class="hero-tool" x="274" y="8" width="102" height="34" rx="5" fill="none"></rect>
+            <text class="hero-tool-label" x="286" y="29" font-family="var(--font-mono)" font-size="10.5" font-weight="600">POLICY</text>
+          </g>
+          <g style="--td: -2s">
+            <rect class="hero-tool" x="274" y="78" width="102" height="34" rx="5" fill="none"></rect>
+            <text class="hero-tool-label" x="286" y="99" font-family="var(--font-mono)" font-size="10.5" font-weight="600">ORDERS</text>
+          </g>
+          <g style="--td: -4s">
+            <rect class="hero-tool" x="274" y="148" width="102" height="34" rx="5" fill="none"></rect>
+            <text class="hero-tool-label" x="286" y="169" font-family="var(--font-mono)" font-size="10.5" font-weight="600">DOCS</text>
+          </g>
+          <g style="--td: -6s">
+            <rect class="hero-tool" x="274" y="218" width="102" height="34" rx="5" fill="none"></rect>
+            <text class="hero-tool-label" x="286" y="239" font-family="var(--font-mono)" font-size="10.5" font-weight="600">ERP</text>
+          </g>
+          <g style="--td: -8s">
+            <rect class="hero-tool" x="274" y="288" width="102" height="34" rx="5" fill="none"></rect>
+            <text class="hero-tool-label" x="286" y="309" font-family="var(--font-mono)" font-size="10.5" font-weight="600">CASES</text>
+          </g>
+        </svg>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact no-border">
+    <div class="wrap">
+      <div class="impact-row">
+        <div class="impact-item"><b>~3K</b><span>Reps using AdvisorGPT daily</span></div>
+        <div class="impact-item"><b>$4.5M</b><span>Revenue enabled</span></div>
+        <div class="impact-item"><b>24h → &lt;2m</b><span>Support response time</span></div>
+        <div class="impact-item"><b>~10m → ~30s</b><span>Engineering search time</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><h2>About</h2></div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>I build the layer between people and the enterprise systems they'd otherwise open by hand — SharePoint, SAP, Salesforce, case databases — and turn it into a single conversation.</p>
+          <p>Two years shipping agentic AI in production at Honeywell: supervisor-style routing, retrieval that cites its source, memory that survives a multi-turn conversation. Now an MS in Data Science at Columbia, and a TA for its deep learning course.</p>
+        </div>
+        <ul class="fact-list">
+          <li><span class="k">Based in</span> New York, NY</li>
+          <li><span class="k">Education</span> MS Data Science, Columbia (exp. 2027); B.Tech CSE, Amrita Vishwa Vidyapeetham (2024)</li>
+          <li><span class="k">Teaching</span> TA, COMS4726W Deep Learning for Data Science (Fall 2026)</li>
+          <li><span class="k">Focus</span> Multi-agent systems, RAG, enterprise AI</li>
+          <li><span class="k">Stack</span> Python, LangChain/LangGraph, PyTorch, Databricks, Azure</li>
+          <li><span class="k">Publications</span> 3, first author on all 3</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><h2>Experience</h2></div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-date">Sep 2026 –<br>Present</div>
+          <div>
+            <div class="tl-role">Teaching Assistant <span class="now-tag">Current</span></div>
+            <div class="tl-org">Columbia University · COMS4726W, Deep Learning for Data Science · New York, NY</div>
+            <p style="color: var(--ink-soft); max-width: 38rem; margin: 0.7rem 0 0;">Supporting Prof. Djallel Bouneffouf on Deep Learning for Data Science — guiding students extending neural bandit research toward Neural Bandit++, running project presentations and office hours, and assigning and reviewing student work.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">Aug 2025 –<br>Aug 2026</div>
+          <div>
+            <div class="tl-role">Data Scientist II</div>
+            <div class="tl-org">Honeywell Technology Solutions · Bangalore, IN</div>
+            <p style="color: var(--ink-soft); max-width: 38rem; margin: 0.7rem 0 0;">Built the multi-agent systems Honeywell's support and engineering teams run on daily.</p>
+            <ul class="tl-projects">
+              <li><a href="#p-advisorgpt">AdvisorGPT</a> — multi-agent copilot for customer-service reps</li>
+              <li><a href="#p-rag">Multimodal RAG assistant</a> — conversational search across engineering data</li>
+              <li><a href="#p-support">Live customer-support agent</a> — real-time answers with human handoff</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">Aug 2024 –<br>Aug 2025</div>
+          <div>
+            <div class="tl-role">IT Analyst I</div>
+            <div class="tl-org">Honeywell Technology Solutions · Bangalore, IN</div>
+            <p style="color: var(--ink-soft); max-width: 38rem; margin: 0.7rem 0 0;">Automated purchase-order extraction into EDI workflows — $4.5M in additional revenue. As AI Lead, built an MRS pipeline (PyMuPDF + T5): 3–4 hours → under a minute.</p>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-date">Feb 2024 –<br>Aug 2024</div>
+          <div>
+            <div class="tl-role">Artificial Intelligence Intern</div>
+            <div class="tl-org">Honeywell Technology Solutions · Bangalore, IN</div>
+            <p style="color: var(--ink-soft); max-width: 38rem; margin: 0.7rem 0 0;">Fine-tuned LLaMA 3 for contract compliance: hours → under a minute. Led a 5-intern team that cut misrouted tickets by 15%.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap-wide">
+      <div class="section-head"><h2>Projects</h2></div>
+
+      <!-- CASE STUDY 1: AdvisorGPT -->
+      <article class="case reveal" id="p-advisorgpt">
+        <div class="case-head">
+          <div>
+            <p class="eyebrow">Project — internal copilot</p>
+            <h3 class="case-title">AdvisorGPT</h3>
+            <p class="case-sub">One place for a customer-service rep to ask anything a case needs.</p>
+            <div class="case-tags"><span class="chip">Agentic AI</span><span class="chip">RAG</span><span class="chip">Enterprise Copilot</span></div>
+          </div>
+          <div class="case-metric"><b>8+</b><span>Workflows, one interface</span></div>
+        </div>
+
+        <div class="spec-row">
+          <div><span class="k">Role</span>Architect &amp; lead engineer</div>
+          <div><span class="k">Stack</span>LangChain · ReAct · Redis · SQL · Azure RAG</div>
+          <div><span class="k">Scale</span>1K–5K reps daily · ~100K cases/day</div>
+        </div>
+
+        <div class="par">
+          <div class="p"><span class="k">Problem</span><p>Reps worked six systems by hand — case history, SharePoint policies, SAP orders.</p></div>
+          <div class="a"><span class="k">Approach</span><p>A ReAct supervisor reads intent and routes to 8 specialized agents, over Redis + SQL memory.</p></div>
+          <div class="r"><span class="k">Result</span><p>Policy answers come back cited to the source doc — trustworthy enough to send.</p></div>
+        </div>
+
+        <figure class="diagram">
+          <div class="diagram-frame">
+            <svg viewBox="0 0 1000 560" role="img" aria-label="Diagram: a CSR request enters the Supervisor Agent, which routes it to one of eight specialized tools — Policies and Procedures, Document Retrieval, Case Summarization, Translation, Order Status, ERP Reporting, Sentiment Analysis, and Rephrasing. The Supervisor also reads and writes a Redis and SQL memory layer, which can branch into a natural-language-to-SQL query across the case database in cross-case mode.">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="currentColor"></path>
+                </marker>
+                <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+                </marker>
+              </defs>
+
+              <!-- input -->
+              <rect x="20" y="246" width="190" height="60" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"></rect>
+              <text x="115" y="271" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="currentColor">CSR ASKS A</text>
+              <text x="115" y="287" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="currentColor">QUESTION</text>
+
+              <line x1="210" y1="276" x2="274" y2="276" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrow)"></line>
+
+              <!-- supervisor -->
+              <rect x="280" y="221" width="250" height="110" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"></rect>
+              <text x="405" y="260" text-anchor="middle" font-family="var(--font-mono)" font-size="14" font-weight="600" fill="currentColor">SUPERVISOR AGENT</text>
+              <text x="405" y="280" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="currentColor" opacity="0.75">ReAct · intent classification</text>
+              <text x="405" y="296" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="currentColor" opacity="0.75">picks 1 of 8 specialized tools</text>
+
+              <!-- memory -->
+              <line x1="405" y1="331" x2="405" y2="354" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrow)" marker-start="url(#arrow)"></line>
+              <rect x="280" y="360" width="250" height="66" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6"></rect>
+              <text x="405" y="388" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="currentColor">MEMORY LAYER</text>
+              <text x="405" y="405" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">Redis (short-term) + SQL (long-term)</text>
+              <text x="545" y="346" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.7">keeps context across turns</text>
+
+              <!-- cross-case -->
+              <line x1="405" y1="426" x2="405" y2="448" stroke="currentColor" stroke-width="1.4" marker-end="url(#arrow)"></line>
+              <rect x="280" y="454" width="250" height="60" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="3 3"></rect>
+              <text x="405" y="480" text-anchor="middle" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="currentColor">CROSS-CASE MODE</text>
+              <text x="405" y="497" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">NL → SQL across every case</text>
+
+              <!-- capability nodes -->
+              <!-- row 0: highlighted -->
+              <line class="flow-line" x1="530" y1="260" x2="674" y2="48" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrowAccent)"></line>
+              <rect x="680" y="20" width="280" height="56" rx="6" fill="none" stroke="var(--accent)" stroke-width="1.6"></rect>
+              <text x="700" y="42" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="var(--accent)">POLICIES &amp; PROCEDURES</text>
+              <text x="700" y="58" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">Azure RAG · cites the SharePoint source</text>
+
+              <!-- row 1 -->
+              <line x1="530" y1="264" x2="674" y2="113" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="85" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="107" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">DOCUMENT RETRIEVAL</text>
+              <text x="700" y="123" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">pulls the exact file for a case</text>
+
+              <!-- row 2 -->
+              <line x1="530" y1="270" x2="674" y2="178" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="150" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="172" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">CASE SUMMARIZATION</text>
+              <text x="700" y="188" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">long case history → short digest</text>
+
+              <!-- row 3 -->
+              <line x1="530" y1="278" x2="674" y2="243" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="215" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="237" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">TRANSLATION</text>
+              <text x="700" y="253" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">replies in the customer's language</text>
+
+              <!-- row 4 -->
+              <line x1="530" y1="284" x2="674" y2="308" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="280" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="302" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">ORDER STATUS</text>
+              <text x="700" y="318" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">live lookup against SAP via API</text>
+
+              <!-- row 5 -->
+              <line x1="530" y1="292" x2="674" y2="373" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="345" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="367" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">ERP REPORTING</text>
+              <text x="700" y="383" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">structured reports on demand</text>
+
+              <!-- row 6 -->
+              <line x1="530" y1="298" x2="674" y2="438" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="410" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="432" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">SENTIMENT ANALYSIS</text>
+              <text x="700" y="448" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">reads the customer's tone</text>
+
+              <!-- row 7 -->
+              <line x1="530" y1="304" x2="674" y2="503" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2" marker-end="url(#arrow)"></line>
+              <rect x="680" y="475" width="280" height="56" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.55"></rect>
+              <text x="700" y="497" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="currentColor">REPHRASING</text>
+              <text x="700" y="513" font-family="var(--font-mono)" font-size="10.5" fill="currentColor" opacity="0.75">tone &amp; clarity pass on a draft reply</text>
+            </svg>
+          </div>
+          <figcaption>The supervisor classifies each request and routes it to one of eight tools. The highlighted policy path answers with a citation back to its source document.</figcaption>
+        </figure>
+
+        <details class="more">
+          <summary>Full breakdown</summary>
+          <h4>How it works</h4>
+          <p>A ReAct supervisor classifies each request and routes it to one of eight specialized capabilities — policy lookup, document retrieval, summarization, translation, order status, ERP reporting, sentiment analysis, rephrasing — rather than pushing everything through one general-purpose model. The policy agent retrieves from SharePoint via Azure RAG and answers with a citation to the source document.</p>
+          <p>Redis holds short-term context and SQL holds long-term memory, enabling two modes: single-case, focused on the case in hand, and cross-case, which turns a natural-language question into SQL across every case in the database.</p>
+          <h4>The hard part</h4>
+          <p>Disambiguating intent when a request could mean either "summarize this case" or "search cases like it." That took iteration on intent classification and clarification prompts, plus constraining what each tool may execute so a misroute couldn't cascade into a wrong answer.</p>
+        </details>
+      </article>
+
+      <!-- CASE STUDY 2: RAG assistant -->
+      <article class="case reveal" id="p-rag">
+        <div class="case-head">
+          <div>
+            <p class="eyebrow">Project — engineering knowledge</p>
+            <h3 class="case-title">Multimodal RAG assistant</h3>
+            <p class="case-sub">Conversational search across engineering data that doesn't come in one file type.</p>
+            <div class="case-tags"><span class="chip">RAG</span><span class="chip">Multimodal Retrieval</span><span class="chip">Databricks</span></div>
+          </div>
+          <div class="case-metric"><b>~10m → ~30s</b><span>Engineer search time</span></div>
+        </div>
+        <div class="spec-row">
+          <div><span class="k">Role</span>Design &amp; build</div>
+          <div><span class="k">Stack</span>Databricks · Delta Lake · Vector Search</div>
+          <div><span class="k">Formats indexed</span>VSD drawings, Excel, DOCX, PDF, audio</div>
+        </div>
+        <div class="par">
+          <div class="p"><span class="k">Problem</span><p>Engineers had to know which file held a detail, then open and search it by hand.</p></div>
+          <div class="a"><span class="k">Approach</span><p>One pipeline indexes every format into a shared semantic layer, so search matches meaning.</p></div>
+          <div class="r"><span class="k">Result</span><p>Ask in plain language, get the passage — no guessing which document to open.</p></div>
+        </div>
+      </article>
+
+      <!-- CASE STUDY 3: customer support -->
+      <article class="case reveal" id="p-support">
+        <div class="case-head">
+          <div>
+            <p class="eyebrow">Project — customer-facing support</p>
+            <h3 class="case-title">Live customer-support agent</h3>
+            <p class="case-sub">A real-time support experience with a built-in path to a human.</p>
+            <div class="case-tags"><span class="chip">Conversational AI</span><span class="chip">Multi-Agent Orchestration</span></div>
+          </div>
+          <div class="case-metric"><b>24h → &lt;2m</b><span>Response time</span></div>
+        </div>
+        <div class="spec-row">
+          <div><span class="k">Role</span>Design &amp; build</div>
+          <div><span class="k">Stack</span>Databricks agents · enterprise APIs</div>
+          <div><span class="k">Covers</span>Order status, pricing, availability</div>
+        </div>
+        <div class="par">
+          <div class="p"><span class="k">Problem</span><p>Order, pricing and availability questions sat in a 24-hour ticket queue.</p></div>
+          <div class="a"><span class="k">Approach</span><p>Live chat orchestrating order, pricing and availability agents against enterprise APIs.</p></div>
+          <div class="r"><span class="k">Result</span><p>Answers in real time, with handoff to a human inside the same conversation.</p></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head"><h2>Research &amp; publications</h2></div>
+      <p class="lede">Three papers from undergraduate research at Amrita Vishwa Vidyapeetham — first author on all three.</p>
+
+      <div class="pub-feature reveal">
+        <div class="pub-head">
+          <div>
+            <p class="venue">ICCIDS 2025 · First author</p>
+            <h3><a href="https://rdcu.be/Dxep6hb1k9ia" target="_blank" rel="noopener">Multi-Class Brain Tumor Segmentation Using Deep Learning</a></h3>
+          </div>
+          <svg class="pub-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="20" cy="20" r="14"/>
+            <path d="M20 6v28M6 20h28" stroke-opacity="0.35"/>
+            <path d="M15 16c3-2 6-1 7 2s-1 6-4 6-5-2-4-5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>Benchmarked U-Net, V-Net, SegNet and LadderNet for multi-class tumor segmentation on MRI. LadderNet led, then went further with attention gates, Swin Transformers and dual adversarial refinement.</p>
+        <div class="pub-stats">
+          <div class="pub-stat"><b>74.7%</b><span>Dice score</span></div>
+          <div class="pub-stat"><b>75%</b><span>IoU</span></div>
+        </div>
+        <a class="pub-link" href="https://rdcu.be/Dxep6hb1k9ia" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">&#8599;</span></a>
+      </div>
+
+      <div class="pub-feature reveal">
+        <div class="pub-head">
+          <div>
+            <p class="venue">INCOFT 2025 · First author</p>
+            <h3><a href="https://www.scitepress.org/publishedPapers/2025/136399/pdf/index.html" target="_blank" rel="noopener">Tomato Leaf Disease Detection Using Deep Learning</a></h3>
+          </div>
+          <svg class="pub-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 30c0-10 6-17 20-18 1 13-6 20-16 20h-4Z"/>
+            <path d="M10 30c4-4 8-7 14-9" stroke-opacity="0.5"/>
+          </svg>
+        </div>
+        <p>A custom CNN (L1/L2, dropout, Adam/SGD/RMSProp) beat MLP and SVM baselines, shipped on TensorFlow Lite for offline detection on constrained devices.</p>
+        <div class="pub-stats">
+          <div class="pub-stat"><b>99.38%</b><span>Accuracy</span></div>
+        </div>
+        <a class="pub-link" href="https://www.scitepress.org/publishedPapers/2025/136399/pdf/index.html" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">&#8599;</span></a>
+      </div>
+
+      <div class="pub-feature reveal">
+        <div class="pub-head">
+          <div>
+            <p class="venue">ICICC 2024 · First author</p>
+            <h3><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4778512" target="_blank" rel="noopener">Adaptive Database Intrusion Detection Using Danger Theory and Negative Selection</a></h3>
+          </div>
+          <svg class="pub-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 5 8 10v10c0 7 5 12 12 15 7-3 12-8 12-15V10L20 5Z"/>
+            <path d="M15 20l4 4 7-7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p>Insider-threat detection built on Danger Theory and Negative Selection, with Danger Zone, R-Value and antigen-log preprocessing.</p>
+        <div class="pub-stats">
+          <div class="pub-stat"><b>96.27%</b><span>Correctness</span></div>
+          <div class="pub-stat"><b>0.87%</b><span>False-positive rate</span></div>
+        </div>
+        <a class="pub-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4778512" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><h2>Academic projects</h2></div>
+      <div class="proj-grid">
+        <div class="proj-card reveal">
+          <svg class="proj-motif" viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="Satellite tile grid with detected hot cells highlighted inside a detection box">
+            <defs>
+              <pattern id="mGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M16 0H0V16" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="240" height="56" fill="url(#mGrid)"></rect>
+            <rect x="98" y="10" width="14" height="14" fill="var(--accent)" opacity="0.9"></rect>
+            <rect x="114" y="26" width="14" height="14" fill="var(--accent)" opacity="0.55"></rect>
+            <rect x="130" y="10" width="14" height="14" fill="var(--accent)" opacity="0.3"></rect>
+            <rect x="90" y="4" width="66" height="46" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"></rect>
+          </svg>
+          <p class="venue">Jul – Dec 2023</p>
+          <h3>Wildfire Detection from Satellite Imagery</h3>
+          <p>Fine-tuned VGG-16, GoogLeNet, ResNet-50 and MobileNetV2; ResNet-50 led at 96.9% F1 and 99% PR-AUC, with Grad-CAM to localize fire regions.</p>
+        </div>
+        <div class="proj-card reveal">
+          <svg class="proj-motif" viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="Bar chart of six emotion categories with the strongest category highlighted">
+            <line x1="0" y1="52" x2="240" y2="52" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"></line>
+            <rect x="14" y="34" width="20" height="18" fill="currentColor" opacity="0.28"></rect>
+            <rect x="50" y="22" width="20" height="30" fill="currentColor" opacity="0.28"></rect>
+            <rect x="86" y="8" width="20" height="44" fill="var(--accent)" opacity="0.9"></rect>
+            <rect x="122" y="26" width="20" height="26" fill="currentColor" opacity="0.28"></rect>
+            <rect x="158" y="16" width="20" height="36" fill="currentColor" opacity="0.28"></rect>
+            <rect x="194" y="30" width="20" height="22" fill="currentColor" opacity="0.28"></rect>
+          </svg>
+          <p class="venue">Jul – Dec 2023</p>
+          <h3>Emotion-Aware Quote Generation</h3>
+          <p>Benchmarked 10 models for emotion recognition (DenseNet169 led at 63.04%), then paired it with GPT-2 and BERT to generate quotes across 6 emotion categories.</p>
+        </div>
+        <div class="proj-card reveal">
+          <svg class="proj-motif" viewBox="0 0 240 56" preserveAspectRatio="none" role="img" aria-label="Scatter of predicted against actual prices with a fitted regression line">
+            <line x1="0" y1="52" x2="240" y2="52" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"></line>
+            <circle cx="20" cy="47" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="45" cy="37" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="68" cy="39" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="92" cy="30" r="2.6" fill="var(--accent)" opacity="0.85"></circle>
+            <circle cx="115" cy="33" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="138" cy="22" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="160" cy="25" r="2.6" fill="var(--accent)" opacity="0.85"></circle>
+            <circle cx="185" cy="15" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="208" cy="18" r="2.6" fill="currentColor" opacity="0.4"></circle>
+            <circle cx="225" cy="9" r="2.6" fill="var(--accent)" opacity="0.85"></circle>
+            <line x1="10" y1="46" x2="230" y2="10" stroke="var(--accent)" stroke-width="1.4"></line>
+          </svg>
+          <p class="venue">Aug – Dec 2022</p>
+          <h3>Smart Car Budget Recommender</h3>
+          <p>Benchmarked Decision Tree, Random Forest, Naive Bayes and Linear Regression on customer financial data — final model hit R² ≈ 0.89 with low MAE/RMSE, validated with K-Fold CV and cluster sampling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><h2>Skills</h2></div>
+      <div class="skill-group reveal">
+        <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5 3 10l4 5M13 5l4 5-4 5"/></svg>Languages</span>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Shell Scripting</span></div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="2"/><circle cx="3.5" cy="4" r="1.6"/><circle cx="16.5" cy="4" r="1.6"/><circle cx="3.5" cy="16" r="1.6"/><line x1="8.5" y1="8.7" x2="4.8" y2="5.2"/><line x1="11.5" y1="8.7" x2="15.2" y2="5.2"/><line x1="8.5" y1="11.3" x2="4.8" y2="14.8"/></svg>Generative &amp; agentic AI</span>
+        <div class="chips">
+          <span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">ReAct</span>
+          <span class="chip">Multi-Agent Systems</span><span class="chip">Tool Calling</span><span class="chip">Text-to-SQL</span><span class="chip">Sentence Transformers</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 6l8 4 8-4-8-4Z"/><path d="M2 10l8 4 8-4"/><path d="M2 14l8 4 8-4"/></svg>ML &amp; deep learning</span>
+        <div class="chips">
+          <span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">Hugging Face</span>
+          <span class="chip">NLP</span><span class="chip">Computer Vision</span><span class="chip">Feature Engineering</span><span class="chip">Model Evaluation</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.1 4.9l-1.4 1.4M6.3 13.7l-1.4 1.4M15.1 15.1l-1.4-1.4M6.3 6.3 4.9 4.9"/></svg>AI engineering &amp; MLOps</span>
+        <div class="chips">
+          <span class="chip">FastAPI</span><span class="chip">MLflow</span><span class="chip">Redis</span><span class="chip">FAISS</span>
+          <span class="chip">REST APIs</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">Streamlit</span><span class="chip">Ollama</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 15h9a3 3 0 0 0 .5-5.96A4.5 4.5 0 0 0 7 8.14 3.5 3.5 0 0 0 6 15Z"/></svg>Cloud &amp; data</span>
+        <div class="chips">
+          <span class="chip">Databricks</span><span class="chip">Azure</span><span class="chip">Microsoft AI Foundry</span>
+          <span class="chip">Spark</span><span class="chip">SQL Server</span><span class="chip">Pandas</span><span class="chip">NumPy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="wrap">
+      <div class="section-head"><h2>Awards</h2></div>
+      <ul class="award-list">
+        <li>
+          <span class="yr">2026</span>
+          <div>
+            <div class="t">Bravo Award, Honeywell</div>
+            <div class="d">Expanded Databricks conversational AI to multimodal data analysis beyond the original project scope.</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <div class="t">Bravo Award, Honeywell</div>
+            <div class="d">Pioneered the first Python automation in IBM Sterling, enabling $4.5M in revenue.</div>
+          </div>
+        </li>
+        <li>
+          <span class="yr">2025</span>
+          <div>
+            <div class="t">Bravo Award, Honeywell</div>
+            <div class="d">Delivered two complex EDI integrations end-to-end, on schedule.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-inner reveal">
+        <div>
+          <h3>Let's talk.</h3>
+          <p style="color: var(--ink-soft); max-width: 24rem; margin: 0.7rem 0 0;">Open to Summer 2027 internships and full-time roles from Dec 2027.</p>
+          <div class="contact-row" style="margin-top: 1.4rem;">
+            <a class="primary" href="mailto:sk5884@columbia.edu">Email me</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:sk5884@columbia.edu">sk5884@columbia.edu</a>
+          <a href="https://linkedin.com/in/SreyaKaruturi" target="_blank" rel="noopener">linkedin.com/in/SreyaKaruturi</a>
+          <a href="https://github.com/sreya-518" target="_blank" rel="noopener">github.com/sreya-518</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    // Animated name: split into letters and replay the entrance whenever the
+    // hero comes back into view (or on hover). Fails safe — if this never
+    // runs, the plain gradient name in the markup stands on its own.
+    try {
+      var nameEl = document.querySelector('h1.name');
+      if (nameEl) {
+        var emEl = nameEl.querySelector('em');
+        var lastWord = emEl ? emEl.textContent.trim() : '';
+        var firstWord = nameEl.textContent.replace(lastWord, '').trim();
+        var fullName = (firstWord + ' ' + lastWord).trim();
+
+        var lerp = function (a, b, t) {
+          var out = [];
+          for (var k = 0; k < 3; k++) {
+            var av = parseInt(a.substr(1 + k * 2, 2), 16);
+            var bv = parseInt(b.substr(1 + k * 2, 2), 16);
+            out.push(Math.round(av + (bv - av) * t));
+          }
+          return 'rgb(' + out.join(',') + ')';
+        };
+
+        var step = 0;
+        var makeWord = function (word, ramp) {
+          var w = document.createElement('span');
+          w.className = 'name-word';
+          for (var i = 0; i < word.length; i++) {
+            var s = document.createElement('span');
+            s.className = 'ln';
+            s.textContent = word.charAt(i);
+            s.style.setProperty('--d', (0.12 + step * 0.042).toFixed(3) + 's');
+            if (ramp) {
+              s.style.color = lerp('#5AA2FF', '#4ED5B2', word.length > 1 ? i / (word.length - 1) : 0);
+            }
+            w.appendChild(s);
+            step++;
+          }
+          return w;
+        };
+
+        if (firstWord && lastWord) {
+          nameEl.textContent = '';
+          nameEl.appendChild(makeWord(firstWord, false));
+          nameEl.appendChild(document.createTextNode(' '));
+          nameEl.appendChild(makeWord(lastWord, true));
+          nameEl.setAttribute('aria-label', fullName);
+          nameEl.classList.add('letters-ready');
+
+          var playName = function () {
+            nameEl.classList.remove('is-animating');
+            void nameEl.offsetWidth; // force reflow so the animation restarts
+            nameEl.classList.add('is-animating');
+          };
+          playName();
+          nameEl.addEventListener('mouseenter', playName);
+
+          var heroEl = document.getElementById('home');
+          if (heroEl && 'IntersectionObserver' in window) {
+            var leftView = false;
+            new IntersectionObserver(function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) { leftView = true; }
+                else if (leftView) { leftView = false; playName(); }
+              });
+            }, { threshold: 0.3 }).observe(heroEl);
+          }
+        }
+      }
+    } catch (e) {}
+
+    // Scroll progress bar
+    try {
+      var bar = document.getElementById('scrollProgress');
+      var ticking = false;
+      function updateBar() {
+        var h = document.documentElement;
+        var scrollable = h.scrollHeight - h.clientHeight;
+        var pct = scrollable > 0 ? h.scrollTop / scrollable : 0;
+        bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, pct)) + ')';
+        ticking = false;
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { requestAnimationFrame(updateBar); ticking = true; }
+      }, { passive: true });
+      updateBar();
+    } catch (e) {}
+
+    // Side section dots: highlight whichever section the reader is in.
+    // Position-based rather than IntersectionObserver, so the last section
+    // still registers when the page bottoms out and can't scroll further.
+    try {
+      var dots = Array.prototype.slice.call(document.querySelectorAll('#sideDots a'));
+      var targets = dots.map(function (d) {
+        var id = d.getAttribute('data-spy') || d.getAttribute('href').replace('#', '');
+        return document.getElementById(id);
+      });
+      var dotTicking = false;
+      function updateDots() {
+        dotTicking = false;
+        var vh = window.innerHeight;
+        var active = 0;
+        var best = -1;
+        for (var i = 0; i < targets.length; i++) {
+          if (!targets[i]) continue;
+          var r = targets[i].getBoundingClientRect();
+          // how much of this section is actually on screen right now
+          var visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+          if (visible >= best) { best = visible; active = i; }
+        }
+        // The page can't scroll past its end, so the short final section would
+        // never win on area alone — at the bottom, you are at Contact.
+        var doc = document.documentElement;
+        var last = targets.length - 1;
+        if (doc.scrollTop + doc.clientHeight >= doc.scrollHeight - 4 &&
+            targets[last] && targets[last].getBoundingClientRect().top < vh * 0.85) {
+          active = last;
+        }
+        for (var j = 0; j < dots.length; j++) {
+          if (j === active) { dots[j].classList.add('active'); }
+          else { dots[j].classList.remove('active'); }
+        }
+      }
+      window.addEventListener('scroll', function () {
+        if (!dotTicking) { requestAnimationFrame(updateDots); dotTicking = true; }
+      }, { passive: true });
+      window.addEventListener('resize', updateDots, { passive: true });
+      updateDots();
+    } catch (e) {}
+
+    // Scroll reveal (fails safe: content is visible by default; JS only hides
+    // below-fold elements right before animating them back in)
+    try {
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        var revealEls = document.querySelectorAll('.reveal');
+        revealEls.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top > window.innerHeight * 0.85) { el.classList.add('pre-reveal'); }
+        });
+        var revealIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('pre-reveal');
+              revealIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        revealEls.forEach(function (el) { revealIO.observe(el); });
+      }
+    } catch (e) {}
+  })();
+</script>
+</body>
+</html>
