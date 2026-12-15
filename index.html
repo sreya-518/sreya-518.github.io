@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sreya Karuturi — portfolio. Multi-agent AI systems, RAG and machine learning in production: AdvisorGPT, a multimodal RAG assistant and a live customer-support agent.">
+<meta name="description" content="Sreya Karuturi — portfolio. Multi-agent AI systems, RAG, LLM serving and machine learning in production: AdvisorGPT, a multimodal RAG assistant, a live customer-support agent and an LLM serving cost study.">
 <meta name="author" content="Sreya Chowdary Karuturi">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sreya Karuturi — Portfolio">
-<meta property="og:description" content="Sreya Karuturi — portfolio. Multi-agent AI systems, RAG and machine learning in production: AdvisorGPT, a multimodal RAG assistant and a live customer-support agent.">
+<meta property="og:description" content="Sreya Karuturi — portfolio. Multi-agent AI systems, RAG, LLM serving and machine learning in production: AdvisorGPT, a multimodal RAG assistant, a live customer-support agent and an LLM serving cost study.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0D13'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%235AA2FF' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
 <title>Sreya Karuturi</title>
@@ -593,6 +593,7 @@
         <a class="primary" href="mailto:sk5884@columbia.edu">sk5884@columbia.edu</a>
         <a href="https://linkedin.com/in/SreyaKaruturi" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sreya-518" target="_blank" rel="noopener">GitHub</a>
+        <a href="Sreya_Karuturi_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
       </div>
 
@@ -895,6 +896,40 @@
           <div class="r"><span class="k">Result</span><p>Answers in real time, with handoff to a human inside the same conversation.</p></div>
         </div>
       </article>
+
+      <!-- CASE STUDY 4: LLM serving (Columbia) -->
+      <article class="case reveal" id="p-llm-serving">
+        <div class="case-head">
+          <div>
+            <p class="eyebrow">Project — Columbia, Foundation Model Engineering</p>
+            <h3 class="case-title">LLM serving: chat vs. agent workloads</h3>
+            <p class="case-sub">Which serving optimizations actually lower the cost of running an open LLM, for chat and for multi-step agents.</p>
+            <div class="case-tags"><span class="chip">LLM Inference</span><span class="chip">vLLM</span><span class="chip">Benchmarking</span></div>
+          </div>
+          <div class="case-metric"><b>12×</b><span>Lower cost vs. HF baseline</span></div>
+        </div>
+
+        <div class="spec-row">
+          <div><span class="k">Role</span>Continuous batching &amp; HF baseline</div>
+          <div><span class="k">Stack</span>vLLM · Llama 3.1 8B · NVIDIA L4 on GCP</div>
+          <div><span class="k">Scale</span>480 trials · 16 configs · 2 workloads</div>
+        </div>
+
+        <div class="par">
+          <div class="p"><span class="k">Problem</span><p>Serving optimizations are usually measured on chat traffic; agents reuse long prompts across many steps.</p></div>
+          <div class="a"><span class="k">Approach</span><p>Switched four optimizations on and off at five load levels, under a fixed p99 latency target.</p></div>
+          <div class="r"><span class="k">Result</span><p>Continuous batching cut cost per token 12×; agents cost about 3× more per token than chat.</p></div>
+        </div>
+
+        <details class="more">
+          <summary>Full breakdown</summary>
+          <h4>How it works</h4>
+          <p>We served Llama 3.1 8B with vLLM on a single NVIDIA L4 and switched four optimizations on and off: continuous batching, PagedAttention, prefix caching and speculative decoding. Every combination (16 configurations) ran on two workloads, single-turn chat and multi-step agents, at five request rates, three times each. A configuration passed a rate only if p99 time to first token stayed under 2 s and p99 time per output token under 100 ms. Cost is dollars per million output tokens at the L4's hourly price.</p>
+          <p>My part: continuous batching, the static-batch admission gate used to switch it off, the Hugging Face baseline, and my share of the ablation runs.</p>
+          <h4>What we found</h4>
+          <p>At full load, continuous batching served output tokens for $0.45 per million, against $5.50 for a Hugging Face baseline at batch size 16 (about 12× cheaper) and $2.71 for static batching in vLLM. With all four optimizations on, chat met the latency target at 2 requests/s for $0.62 per million tokens, and agents at 1 session/s for $1.77. Switching off continuous batching failed both workloads; switching off prefix caching left chat unchanged but failed agents.</p>
+        </details>
+      </article>
     </div>
   </section>
 
@@ -1042,6 +1077,13 @@
         </div>
       </div>
       <div class="skill-group reveal">
+        <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14a7 7 0 0 1 14 0"/><path d="M10 14l3.5-4.5"/></svg>LLM inference &amp; serving</span>
+        <div class="chips">
+          <span class="chip">vLLM</span><span class="chip">SGLang</span><span class="chip">Continuous Batching</span><span class="chip">KV Caching</span>
+          <span class="chip">Speculative Decoding</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
         <span class="k"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2M10 15.5v2M17.5 10h-2M4.5 10h-2M15.1 4.9l-1.4 1.4M6.3 13.7l-1.4 1.4M15.1 15.1l-1.4-1.4M6.3 6.3 4.9 4.9"/></svg>AI engineering &amp; MLOps</span>
         <div class="chips">
           <span class="chip">FastAPI</span><span class="chip">MLflow</span><span class="chip">Redis</span><span class="chip">FAISS</span>
@@ -1095,6 +1137,7 @@
           <p style="color: var(--ink-soft); max-width: 24rem; margin: 0.7rem 0 0;">Open to Summer 2027 internships and full-time roles from Dec 2027.</p>
           <div class="contact-row" style="margin-top: 1.4rem;">
             <a class="primary" href="mailto:sk5884@columbia.edu">Send an email</a>
+            <a href="Sreya_Karuturi_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
           </div>
         </div>
         <div class="footer-links">
